@@ -191,7 +191,6 @@ Date:   Thu Jul 7 14:29:32 2016 -0700
   })
 
   test('release commit', (t) => {
-    /* eslint-disable */
     const input = `commit 6a9438343bb63e2c1fc028f2e9387e6ae41b9fc8
 Author: Evan Lucas <evanlucas@me.com>
 Date:   Thu Jun 23 07:27:44 2016 -0500
@@ -212,7 +211,7 @@ Date:   Thu Jun 23 07:27:44 2016 -0500
         can be found in the CVE (CVE-2016-1699).
 
     PR-URL: https://github.com/nodejs/node-private/pull/51`
-    /* eslint-enable */
+
     const v = {
       report: () => {}
     }
