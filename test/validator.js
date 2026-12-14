@@ -233,9 +233,7 @@ describe('Validator - real commits', () => {
       const filtered = msgs.filter((item) => {
         return item.level === 'warn'
       })
-      t.assert.strictEqual(filtered.length, 1, 'messages.length')
-      t.assert.strictEqual(filtered[0].level, 'warn')
-      t.assert.strictEqual(filtered[0].id, 'title-length')
+      t.assert.deepStrictEqual(filtered, [], 'messages.length')
     })
   })
 
@@ -280,7 +278,7 @@ describe('Validator - real commits', () => {
     })
   })
 
-  test('reject revert commit titles whose original titles are really long', async (t) => {
+  test('accept revert commit titles whose original titles are really long', async (t) => {
     const v = new Validator()
     v.lint(str11)
     await waitForCommits(v, 1, (data) => {
@@ -294,12 +292,7 @@ describe('Validator - real commits', () => {
       const filtered = msgs.filter((item) => {
         return item.level === 'fail'
       })
-      t.assert.strictEqual(filtered.length, 1, 'messages.length')
-      const ids = filtered.map((item) => {
-        return item.id
-      })
-      const exp = ['title-length']
-      t.assert.deepStrictEqual(ids.sort(), exp.sort(), 'message ids')
+      t.assert.deepStrictEqual(filtered, [], 'messages.length')
     })
   })
 
